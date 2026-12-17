@@ -1,0 +1,12 @@
+# Frederics SteamVR-Test · Phase 2
+
+1. Headset verbinden, Steam und SteamVR starten. Manor Lords und UEVR vollständig schließen. Im entpackten Testordner **01-SteamVR-Start.cmd** doppelklicken. Kein Administrator, kein ZIP-Import. Den alten VDXR-Starter weglassen.
+2. Erst mit **JA** wird das gesicherte Profil zur Seite gelegt und die Testkopie aktiviert. Das Skript startet die vorhandene Spiel-EXE mit einem neuen Benutzerpfad. Nur nach Meldung über das separate Saved im automatisch geöffneten UEVR **ManorLords-Win64-Shipping** und **OpenVR** wählen, dann **Inject**. Bei Fehler, alten Spielständen im Menü oder unerwartetem Cloud-Dialog abbrechen, ohne zu speichern. Die Prüfung von Saved ist ein Indiz, keine Garantie gegen Cloud-Synchronisation oder automatische Speicherungen.
+3. Ein **neues Testspiel** anfangen. Beide Controller bewegen. Cursor, Handmenü, Mausrad, Klick, Grip plus Trigger, Auswahlrahmen und Kamera mit dem bestätigten Stand vergleichen. Auf Hänger, Doppelaktionen und Sprünge achten.
+4. Je 10 Sekunden Bauvorschau, Straßenmodus, Gebäudeauswahl und verfügbare Einheitenansicht offen lassen. Vorschauen abbrechen. Auf Boden und UI zeigen. Zum Hauptmenü zurückkehren. Falls möglich erneut ein Testspiel starten. Uhrzeit bei Auffälligkeiten merken.
+5. Spiel und UEVR beenden. **02-Logs.cmd** sammelt lokal UEVR.txt, Diagnose.txt, den SteamVR-Clientlog soweit vorhanden und vergleicht die normalen SaveGames mit dem Stand vor dem Start. Melde den Logs-Ordner und beobachtete Unterschiede. Keine Übertragung im Hintergrund.
+6. **03-Rollback.cmd** und **JA** aktivieren das unmittelbar vorherige Profil. Auch nach fehlgeschlagenem Start verwenden, falls der Wechsel bereits erfolgt ist. Das Testprofil bleibt archiviert. Kein Zurückschreiben ins Spiel, in Steam oder in Spielstände. Bei unerwartetem DLL-Hash abbrechen und die Meldung aufbewahren.
+
+Zwischen Start und Rollback das Spiel ausschließlich über diesen Starter verwenden. Jeder Start legt eine neue Testwelt unter Runs an. Das Profil bleibt bis zum Rollback aktiv. Vorher-* enthält die Profilkopie, der unveränderte Originalordner liegt daneben im UEVR-Verzeichnis mit Endung .M2M-Vorher. Keine Ordner manuell zusammenführen.
+
+Die Diagnose steht in plugins/motion2mouse_config.txt unter [global]. Für einen Vergleich im aktiven Testprofil diag_enabled=0 setzen. Zurück auf 1 schaltet sie wieder ein. Die native Auswahl, Platzierung und Skalierung sind in diesem Test noch keine neuen Bedienfunktionen.

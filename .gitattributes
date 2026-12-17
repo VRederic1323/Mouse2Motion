@@ -1,0 +1,10 @@
+* text=auto
+Recovery/src/** -text
+Recovery/include/** -text
+Docs/Data/*.csv -text
+*.ps1 text eol=lf
+*.py text eol=lf
+*.md text eol=lf
+*.vcxproj text eol=lf
+*.slnx text eol=lf
+*.cmd text eol=crlf

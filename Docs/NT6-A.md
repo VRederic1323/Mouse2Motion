@@ -1,0 +1,7 @@
+# NT6-A · Auswahlversuch
+
+Freigabe fehlt. Bei NT5.1 trafen IDs 9980 und 10608 Landscape, während der Cursor einen Master meldete. Kein gemeinsamer Treffer bei den vier direkt identifizierten Gebäuden. Die sechs deklarierten Kandidaten und Einschränkungen aus NT5-A gelten weiter. Keine Manipulation der Hover-Felder. Kein Aufruf von setBuildingSelected, selectBuildingSilent, deselectBuilding, deselect_buildings, selectHoveredBuilding oder getSelectedBuildings.
+
+nt5_selection=probe im Testpaket, 0 zum Abschalten. Der Spielthread protokolliert Outer, Flags, Layout, Bool-Größe und Pointerbreite (ABI, keine pauschale Feldgrößenannahme). Nur bei bestätigtem linken Weltklick im Auswahlmodus selectedBld vor Ausgabe und 150 ms nach Loslassen reflektiert lesen. Maximal sechs Namen. Bei Überlagerung, Pawn-Wechsel oder 2,5 s Frist verwerfen. Einzige Aktion bleibt NT5.1-Mausausgabe. Keine neue Ausgabe beim Vergleich.
+
+Analyse-Target.py verbindet worldDown mit identity, context und beiden Zuständen über die Ray-ID in Gebaeudeklicks.csv. Nur direktes SMBuildingMaster oder SMBuilding mit Master-Feld. includesMaster, other oder empty sind beobachtete Zustände, keine Freigabe. unknown bei fehlenden Proben. Besitzer, Modul, Region und tatsächliches HUD im Test separat kontrollieren. A, B, Boden, Teil und fremdes Gebäude je zweimal mit ruhiger Hand testen. Erst bei verifizierter Semantik vor dem Down exklusiv auf nativ umschalten. Keine Nachholung bei unsicherer Antwort.

@@ -1,0 +1,8 @@
+# NT6-C · Spatial
+
+1. Im Spiel in Script UI mit geschlossenem Panel NT6 Free + Save wählen. UEVR-Menü schließen, eine Sekunde warten, X drücken. Position und Orientierung mit der linken Hand einstellen.
+2. Das Spielpanel geöffnet lassen. In Script UI Spatial: Pin open panel drücken und die Hand für die Übernahme etwa eine Sekunde ruhig halten. Erst dann UEVR-Menü schließen. Es gilt die bei Verarbeitung gemessene Slate-Pose. Bei fehlender gültiger Messung bleibt der bisherige Modus erhalten. spatial capture=1 bestätigt die Übernahme im Log.
+3. Kopf und beide Hände bewegen. Die Fläche soll stehen bleiben. X parkt sie und öffnet sie erneut. Face me übernimmt einmalig Blickorientierung und Abstand. Bei geschlossenem Panel anschließend X. Outside ON ist unabhängig davon einstellbar.
+4. Zum Verschieben oder Drehen NT6 Free + Save wählen, ggf. mit X neu öffnen und erneut fixieren. Release to Gaze, NT6 Gaze + Save und NT6 Hand + Save lösen die Fixierung. Beim Lösen einer offenen Fixierung kann das Panel schließen.
+
+Keine zusätzliche Geste. Nur im Gameplay, keine Fixierung aus View oder während eines Popups. Keine gespeicherte Raumposition im Profil. Beim Wechsel des Pawns oder erkennbaren Wechsel des Standing-Ursprungs ab 5 mm wird die Verankerung verworfen. Recenter des Plugins löst sie ebenfalls. Ein externer Reset ohne erkennbaren Ursprungswechsel kann nicht sicher erkannt werden. Bei ungültiger Messung keine Freigabe. Transform, Frontseite, Saum, Texture Bounds, Trackingraum und Outside verwenden denselben Pfad wie NT5.1 Free. TestMetrics prüft Kopie, ungültige Achsen, Verschiebung des Ursprungs und Pawn-Wechsel. Compositor und tatsächliche UI-Reaktion sind noch offen.

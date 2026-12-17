@@ -1,0 +1,7 @@
+# Nur für isolierte Entwicklerläufe
+Standardmäßig aus und außerhalb des Importprofils. Kein Spawn, Teleport, Cheat-Enable oder Hotkey. F10 ist Zurück. Für den normalen NT2-Test nichts kopieren.
+
+Optional für die Militärdiagnose nach Teststart und erfolgreichem manuellen Profilimport vor JA ausschließlich die unveränderte ML_Probe.lua nach %APPDATA%\UnrealVRMod\ManorLords-Win64-Shipping\scripts kopieren. Der Starter prüft auch deren Hash. Nur bei bestätigtem Testpfad injizieren. In der geladenen Testsiedlung im UEVR-Skriptfenster erst den isolierten Teststand bestätigen und dann einmal Metadaten lesen. Der nächste Engine-Tick schreibt [M2M2] dev ins UEVR-Log. Nach Spielende Logs.cmd verwenden. Anschließend die separate Skriptkopie aus dem Profil entfernen. Das Werkzeug selbst kann die Isolation nicht erkennen.
+
+## Teststand wiederverwenden
+Im isolierten Lauf regulär einen eigenen Spielstand mit Truppen anlegen. Nur wenn der Slot in Run-…\TestUser\Saved\SaveGames liegt, kann er für einen weiteren getrennten Test kopiert werden. Dazu bei beendetem Spiel Teststand.cmd öffnen und den vollständigen Pfad der Hauptdatei .sav einfügen. Das Skript verlangt die zugehörige _descr.sav. Es kopiert nur dieses Paar in einen neuen TestUser und prüft auf neu erzeugte Konfiguration. Die normalen Import- und Sicherungsschritte bleiben erhalten. Keine produktiven Dateien oder Run-…\SaveGames als Quelle. Der Inhalt und die Ladefähigkeit des Slots sind im Spiel zu prüfen.

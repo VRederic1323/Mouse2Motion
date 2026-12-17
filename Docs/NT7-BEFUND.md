@@ -1,0 +1,32 @@
+# NT7-Befund · 15.12.2026 · SteamVR
+
+Frederic bestätigt den Kartenlaser. Nach Auswahl eines Gebäudes bleiben Welt und Outside-Laser bis zum Schließen des Fensters gesperrt. NT7 mit dieser Einschränkung lokal auf 9c83e80 als v2.0-native-target-7-confirmed gesichert. Rückweg NT6.1.
+
+## Datenbasis
+
+NativeTarget-7-20261215-132226-637/Logs-20261215-134153-403.zip, alle fünf Dateien. Init 13:35:11.119, native-target-7, API 2.39.0. SHA256 925415E7B63584A667A134E658FA3ABF8F80DDBB731839F1C196E31F092974A8 im Manifest, kopierten Profil und Referenzpaket. 7176 M2M2-Ereignisse stimmen zwischen UEVR.txt und Diagnose.txt überein. Unter Artifacts/SteamVR-Phase2/Auswertung-134153 liegen Logs, A.txt, B.txt, Analyse mit Einzelereignissen, 46 Referenzdateien, 47 Profildateien und 29 Spielstandsdateien.
+
+## Ausfall nach Gebäudeauswahl
+
+- 13:38:26.583 letzte GUI-Meldung Free und Outside aktiv. 13:38:41.250 Trigger 19 auf Ray 7687 bei sichtbarem Panel, Slate, Fokus, Pose und HUD-Schutz aktiv. Weltklick per SendInput. 13:38:41.548 Hand, mixed=1, Welt. 13:38:41.565 ausgewählt SMBuildingMaster_2147467158. 13:38:41.714 Umschaltung auf Hand.
+- 13:38:43.561 weiterhin gültige freie Fläche, UV 0,948 / 1,457 außerhalb, aber mixed=0 und block. Im Eingabefenster K32+ und K32-. Um 13:38:47.259 und .870 scheitern 20 und 21 an panelMiss. Nach Escape und Leertaste um 13:38:49.552 wieder mixed=1 und Welt. Um 13:38:52.991 scheitert 23 entsprechend. Das sind alle drei blockierten Versuche. Kein abgelehnter Weltauftrag.
+- Popup-Watch zählt Kinder in inventory_canvas und DynamicBigPanels. Bei Anstieg fordert er nötigenfalls die Anzeige an, setzt Solo und bei popup_pause=1 eine Pause. Der Panelöffner kann bei ui_pause=1 ebenfalls pausieren. Jede dieser Sperren verhindert in Motion2Mouse.cpp das gemischte Routing. Außerhalb entsteht so ein Panel-Miss, der den World-Trace unterdrückt und beide Laserpfade verbirgt. Innerhalb bleibt Slate zuständig. Beim Schließen werden die vom Plugin verwaltete Pause und Solo zurückgenommen. Kein Beleg für einen Fehler der Controllerpose oder die Notwendigkeit eines zweiten Klickwegs.
+- SDK-Belege sind MainUICPP_C.SpawnBuildingTab, inventory_canvas, DynamicBigPanels und Inventory_C mit Basisklasse MLInventoryScreen und Objektfeld building. W_HUD_BuildingPanel wurde gefunden, gehört zur Bauleiste. Die konkrete Popup-Kindklasse und das Slate-Capture wurden in NT7 nicht direkt gemessen. Deshalb die Identität des Inventarfensters, seine Bindung und den Pausezustand vor einer Ausnahme zur Laufzeit prüfen.
+
+## Eingaben und Auswahl
+
+42 Down, davon 23 Welt (15 links ohne Panel, fünf links und zwei rechts Outside, einmal rechts ohne Panel), 19 UI (zwölf Hand, vier Gaze, drei Menü). Alle sieben Outside-Aufträge ausgegeben. 39 linke und drei rechte Fensterpaare. 37 normale Up, fünf Abbrüche mit Freigabe (24 HUD, 38–40 und 42 Rand), acht ignorierte Up. Keine offenen Paare, fehlenden Antworten oder Release-Fehler. Bauknopf zwölf Hover- und sechs Druckproben. 86 gesperrte Zustandsstichproben umfassen 36 UEVR-Menü, 27 offscreen, 18 Panel-Miss, zwei Tracking, je einen Pawn-Wechsel, Rand und HUD.
+
+getSelectedBuildings und selectedBld stimmen bei allen 20 Vorher- und 19 Nachher-Messungen überein. Ray 9087 lief beim Folgeklick um 13:39:38.198 aus. Von 20 Versuchen neun leer → Cursor-Master, neun leer → leer, einmal Master 2147467346 → 2147467158 bei 8729, einmal unbekannt. Alle 20 Strahlen trafen Landscape. Kein Fall belegt die Abwahl eines selektierten Masters auf leerem Boden. 17 der 39 Messungen mit lokalem Cursor-Eigentümer. Keine Identität eines direkt getroffenen Masters. Die zwei positiven NT6.1-Fälle ersetzen weder die Prüfung jedes neuen Ziels noch den Nachweis der UI-Wirkung einer Schreibfunktion. Native Schreibaktionen bleiben aus.
+
+## Einwohner
+
+34 zeitlich gepaarte residentBinding- und residentText-Proben mit sieben hoverUnit-Identitäten derselben Klasse VAMP_DefaultUnit_C. MainUICPP_C_2147475173, WidgetTree_2147475172 und RichTextBlock WhiteTooltipRT (vis4) sind konstant. 34-mal direkter Elternknoten toltipBorder_ColoredRim (Instanzvergleich positiv), darüber Border_4. Kein direkter whiteTooltipBorder. 31-mal ist der weiße Rahmen sichtbar und derselbe Einwohner besitzt einen Namen. Barbara und Mathes je neun, Ursel sechs, Heintz fünf, Ewkarius und Wilhelm je einmal. Drei namenlose Proben derselben weiteren Instanz mit eingeklapptem Rahmen. Alle dead=0. 32 protokollierte Hover-Abgänge. getStatus liefert nach Metadaten ArrayProperty, getTaskLabel NameProperty. Keine nachgewiesene Übersetzung oder sichere Übernahme des vollständigen RichText-Inhalts.
+
+21 ergänzende Hover-Proben mit Instanz und Weltposition für alle sechs benannten Personen. Zwölfmal Index 0 von 2, zweimal 1 von 2 und siebenmal 0 von 1. Beispiel Ursel, Ray 5033, Einheit 2147467074, InstancedStaticMeshComponent_2147467058, Position -79896,6 / 61088,3 / 1531. Kein Treffer auf dieselbe Mesh-Instanz. Ein Namensprototyp kann direkt den Spielhover, DisplayName und die Position desselben Actors verwenden. Das ist keine native Lasererkennung. Die WidgetComponent aus BuildingFloater.lua setzt ein verifiziertes Gebäude-Widget voraus. Keine Übertragung seiner Bindung auf Einwohner.
+
+## Laufzeit und Grenzen
+
+25669 Ticks, 197 Fenster, Mittel 361,96 µs, Fenster-P95 806,79, Maximum 24520. Explizite Diagnoseabschnitte gewichtet rund 4,79 µs je Tick. Median Geometrie 366,2 µs, erfolgreiche Slate-Transformabfragen 392,4, Prüfung 1,7, Hover 25,6, Antwortlatenz 1043,6. Verschiedene Stichproben und Spielszenen, kein isolierter Optimierungsnachweis. 78 Free-, 13 Gaze-Messungen, 13 Gaze-Zielproben, keine Spatial-Messung.
+
+40 Kartenproben, 37 echte Treffer, drei reine Richtungsanzeigen, kein falscher Marker. 33-mal beam=1, sieben Momentaufnahmen mit Marker und beam=0 trotz praktischer Bestätigung. 37/62 Panel- und 133/173 Weltproben gezeichnet. 12350 gültige Antworten, 4867 Miss, ein Reset, 230 noPose und 18 ungültige Posen. 172 Identitäten (132 Landscape, 39 leer, ein StaticMeshActor), 344 Kollisionsproben, 134 Vergleiche. Keine Present-, PreTick-, Fault-, Drop-, Schreib-, Target-, Identitäts-, Lua-, Hide- oder Vergleichsfehler. 160 UEVR-Fehler (62 Utility, 60 DX12-Initialisierung, je acht Scan und Stereo, sieben CVar, je vier D3D12 und Emulation, sieben weitere zu Typ, Slate, Viewport, UObject, JSON und Eingabe-Hooks), drei Warnungen. Details in Analyse/UEVR-Befunde.csv. 109 SteamVR-Zeilen im Testfenster, drei außerhalb Info.
